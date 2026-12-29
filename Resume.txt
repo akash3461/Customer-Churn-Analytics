@@ -1,0 +1,5 @@
+Customer Churn Analysis and Prediction | Power BI, DAX, Power Query, Python, Pandas, SQL (SQLite), scikit-learn
+
+- Analyzed 7,043 telecom accounts using Python and SQL, finding 42.7% churn on month-to-month contracts versus 2.8% on two-year contracts.
+- Built a three-page Power BI dashboard with 16 DAX measures and interactive slicers to compare churn by contract, tenure, internet service and payment method and rank high-risk segments by monthly charges.
+- Evaluated logistic regression on 1,409 held-out accounts, achieving 0.851 ROC-AUC, 91.4% recall and 45.8% precision at a 0.33 threshold.

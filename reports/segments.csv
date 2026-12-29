@@ -1,0 +1,133 @@
+contract,tenure_group,internet_service,payment_method,customers,churned,flagged,charges,churn_pct,exposure_rank
+Month-to-month,0-12 months,Fiber optic,Electronic check,631,449,173,13975.2,71.16,1
+Month-to-month,25-48 months,Fiber optic,Electronic check,286,140,107,9916.95,48.95,2
+Month-to-month,13-24 months,Fiber optic,Electronic check,255,150,92,8084.5,58.82,3
+Month-to-month,0-12 months,DSL,Electronic check,282,142,111,5543.15,50.35,4
+Month-to-month,49+ months,Fiber optic,Electronic check,135,50,51,5125.4,37.04,5
+Month-to-month,0-12 months,DSL,Mailed check,255,102,85,3863.85,40.0,6
+Month-to-month,0-12 months,Fiber optic,Mailed check,123,77,41,3241.3,62.6,7
+Month-to-month,25-48 months,Fiber optic,Bank transfer,102,42,30,2833.15,41.18,8
+Month-to-month,25-48 months,Fiber optic,Credit card,102,33,29,2612.35,32.35,9
+Month-to-month,13-24 months,Fiber optic,Bank transfer,71,23,30,2570.0,32.39,10
+Month-to-month,13-24 months,Fiber optic,Credit card,62,28,26,2263.85,45.16,11
+Month-to-month,0-12 months,Fiber optic,Credit card,75,46,23,1872.6,61.33,12
+Month-to-month,0-12 months,DSL,Bank transfer,79,21,34,1739.05,26.58,13
+Month-to-month,0-12 months,DSL,Credit card,74,28,29,1424.9,37.84,14
+Month-to-month,13-24 months,Fiber optic,Mailed check,37,14,16,1356.65,37.84,15
+Month-to-month,0-12 months,Fiber optic,Bank transfer,87,71,15,1177.85,81.61,16
+Month-to-month,13-24 months,DSL,Electronic check,85,30,22,1169.95,35.29,17
+Month-to-month,49+ months,Fiber optic,Credit card,54,15,12,1169.65,27.78,18
+One year,25-48 months,Fiber optic,Electronic check,59,17,10,1007.1,28.81,19
+Month-to-month,49+ months,Fiber optic,Bank transfer,67,13,10,994.15,19.4,20
+One year,49+ months,Fiber optic,Electronic check,129,32,7,706.4,24.81,21
+Month-to-month,25-48 months,DSL,Electronic check,77,14,13,671.1,18.18,22
+Month-to-month,25-48 months,Fiber optic,Mailed check,31,11,6,523.7,35.48,23
+One year,0-12 months,DSL,Electronic check,11,3,4,289.25,27.27,24
+Month-to-month,13-24 months,DSL,Bank transfer,39,7,5,267.7,17.95,25
+Month-to-month,13-24 months,DSL,Credit card,44,9,4,210.2,20.45,26
+One year,0-12 months,Fiber optic,Electronic check,4,1,2,194.6,25.0,27
+One year,13-24 months,Fiber optic,Bank transfer,6,2,2,187.65,33.33,28
+Month-to-month,13-24 months,DSL,Mailed check,64,9,2,109.6,14.06,29
+Month-to-month,0-12 months,No,Mailed check,263,63,5,109.5,23.95,30
+Month-to-month,25-48 months,DSL,Credit card,50,11,2,109.4,22.0,31
+Month-to-month,0-12 months,No,Electronic check,41,11,5,109.35,26.83,32
+Month-to-month,49+ months,Fiber optic,Mailed check,10,0,1,100.85,0.0,33
+One year,25-48 months,Fiber optic,Bank transfer,50,4,1,100.5,8.0,34
+One year,25-48 months,Fiber optic,Credit card,35,6,1,95.2,17.14,35
+One year,0-12 months,Fiber optic,Mailed check,2,1,1,94.05,50.0,36
+One year,13-24 months,Fiber optic,Credit card,8,0,1,89.6,0.0,37
+One year,0-12 months,Fiber optic,Credit card,1,0,1,85.15,0.0,38
+Month-to-month,49+ months,DSL,Electronic check,30,6,1,49.65,20.0,39
+One year,0-12 months,DSL,Mailed check,18,2,1,49.25,11.11,40
+One year,0-12 months,DSL,Credit card,9,1,1,24.35,11.11,41
+Month-to-month,0-12 months,No,Bank transfer,42,9,1,20.3,21.43,42
+Two year,49+ months,DSL,Bank transfer,199,3,0,0.0,1.51,43
+Two year,49+ months,DSL,Credit card,197,4,0,0.0,2.03,43
+Two year,49+ months,Fiber optic,Bank transfer,151,15,0,0.0,9.93,43
+Two year,49+ months,Fiber optic,Credit card,145,6,0,0.0,4.14,43
+Two year,49+ months,No,Bank transfer,129,1,0,0.0,0.78,43
+Two year,49+ months,No,Credit card,127,1,0,0.0,0.79,43
+One year,49+ months,Fiber optic,Credit card,106,17,0,0.0,16.04,43
+One year,49+ months,Fiber optic,Bank transfer,101,17,0,0.0,16.83,43
+Two year,49+ months,No,Mailed check,100,1,0,0.0,1.0,43
+Two year,49+ months,Fiber optic,Electronic check,81,7,0,0.0,8.64,43
+One year,25-48 months,DSL,Credit card,77,8,0,0.0,10.39,43
+Two year,25-48 months,No,Mailed check,76,1,0,0.0,1.32,43
+One year,49+ months,DSL,Bank transfer,69,4,0,0.0,5.8,43
+One year,49+ months,DSL,Credit card,69,4,0,0.0,5.8,43
+One year,25-48 months,DSL,Mailed check,65,9,0,0.0,13.85,43
+Two year,49+ months,DSL,Mailed check,61,0,0,0.0,0.0,43
+Month-to-month,25-48 months,DSL,Bank transfer,57,9,0,0.0,15.79,43
+One year,13-24 months,No,Mailed check,54,0,0,0.0,0.0,43
+One year,25-48 months,DSL,Bank transfer,53,3,0,0.0,5.66,43
+One year,0-12 months,No,Mailed check,49,2,0,0.0,4.08,43
+Two year,49+ months,DSL,Electronic check,49,4,0,0.0,8.16,43
+One year,25-48 months,DSL,Electronic check,46,2,0,0.0,4.35,43
+One year,25-48 months,No,Mailed check,46,0,0,0.0,0.0,43
+One year,49+ months,DSL,Electronic check,44,5,0,0.0,11.36,43
+Two year,13-24 months,No,Mailed check,44,0,0,0.0,0.0,43
+Month-to-month,25-48 months,DSL,Mailed check,43,2,0,0.0,4.65,43
+Month-to-month,0-12 months,No,Credit card,42,5,0,0.0,11.9,43
+Month-to-month,13-24 months,No,Mailed check,40,2,0,0.0,5.0,43
+Two year,25-48 months,No,Credit card,40,1,0,0.0,2.5,43
+One year,25-48 months,No,Bank transfer,37,1,0,0.0,2.7,43
+Two year,25-48 months,No,Bank transfer,35,0,0,0.0,0.0,43
+Two year,0-12 months,No,Mailed check,32,0,0,0.0,0.0,43
+Two year,25-48 months,DSL,Credit card,31,1,0,0.0,3.23,43
+One year,13-24 months,DSL,Mailed check,28,3,0,0.0,10.71,43
+One year,25-48 months,No,Credit card,28,0,0,0.0,0.0,43
+One year,49+ months,DSL,Mailed check,26,0,0,0.0,0.0,43
+One year,49+ months,No,Bank transfer,24,1,0,0.0,4.17,43
+Month-to-month,49+ months,DSL,Bank transfer,22,2,0,0.0,9.09,43
+Two year,25-48 months,DSL,Mailed check,22,0,0,0.0,0.0,43
+Month-to-month,25-48 months,No,Mailed check,21,1,0,0.0,4.76,43
+One year,49+ months,No,Credit card,21,0,0,0.0,0.0,43
+One year,13-24 months,No,Bank transfer,20,1,0,0.0,5.0,43
+One year,13-24 months,DSL,Bank transfer,19,3,0,0.0,15.79,43
+One year,49+ months,Fiber optic,Mailed check,19,1,0,0.0,5.26,43
+Two year,25-48 months,DSL,Bank transfer,18,0,0,0.0,0.0,43
+Month-to-month,49+ months,DSL,Credit card,17,2,0,0.0,11.76,43
+One year,13-24 months,DSL,Credit card,17,4,0,0.0,23.53,43
+One year,13-24 months,No,Credit card,17,0,0,0.0,0.0,43
+Two year,49+ months,Fiber optic,Mailed check,16,0,0,0.0,0.0,43
+Month-to-month,13-24 months,No,Credit card,15,1,0,0.0,6.67,43
+Month-to-month,13-24 months,No,Electronic check,15,2,0,0.0,13.33,43
+One year,13-24 months,DSL,Electronic check,15,1,0,0.0,6.67,43
+One year,49+ months,No,Mailed check,15,0,0,0.0,0.0,43
+Two year,13-24 months,DSL,Mailed check,14,0,0,0.0,0.0,43
+Month-to-month,25-48 months,No,Bank transfer,13,1,0,0.0,7.69,43
+Month-to-month,25-48 months,No,Electronic check,13,0,0,0.0,0.0,43
+Two year,13-24 months,No,Credit card,13,0,0,0.0,0.0,43
+One year,25-48 months,No,Electronic check,12,1,0,0.0,8.33,43
+Two year,0-12 months,DSL,Mailed check,12,0,0,0.0,0.0,43
+One year,49+ months,No,Electronic check,11,1,0,0.0,9.09,43
+Two year,25-48 months,Fiber optic,Bank transfer,11,0,0,0.0,0.0,43
+Month-to-month,13-24 months,No,Bank transfer,10,3,0,0.0,30.0,43
+One year,0-12 months,No,Credit card,10,1,0,0.0,10.0,43
+One year,25-48 months,Fiber optic,Mailed check,10,4,0,0.0,40.0,43
+Two year,0-12 months,No,Credit card,10,0,0,0.0,0.0,43
+Two year,25-48 months,Fiber optic,Electronic check,10,2,0,0.0,20.0,43
+Two year,25-48 months,Fiber optic,Credit card,9,0,0,0.0,0.0,43
+Two year,25-48 months,No,Electronic check,9,0,0,0.0,0.0,43
+One year,0-12 months,No,Bank transfer,8,1,0,0.0,12.5,43
+One year,0-12 months,No,Electronic check,8,0,0,0.0,0.0,43
+Two year,25-48 months,DSL,Electronic check,8,0,0,0.0,0.0,43
+Two year,49+ months,No,Electronic check,8,0,0,0.0,0.0,43
+Month-to-month,25-48 months,No,Credit card,7,0,0,0.0,0.0,43
+Two year,0-12 months,No,Bank transfer,7,0,0,0.0,0.0,43
+Two year,13-24 months,No,Bank transfer,7,0,0,0.0,0.0,43
+Month-to-month,49+ months,DSL,Mailed check,5,0,0,0.0,0.0,43
+One year,13-24 months,Fiber optic,Mailed check,5,1,0,0.0,20.0,43
+Two year,13-24 months,DSL,Bank transfer,5,0,0,0.0,0.0,43
+Two year,13-24 months,DSL,Credit card,5,0,0,0.0,0.0,43
+Two year,25-48 months,Fiber optic,Mailed check,5,1,0,0.0,20.0,43
+One year,0-12 months,DSL,Bank transfer,4,1,0,0.0,25.0,43
+One year,13-24 months,Fiber optic,Electronic check,4,1,0,0.0,25.0,43
+One year,13-24 months,No,Electronic check,4,0,0,0.0,0.0,43
+Two year,0-12 months,DSL,Credit card,4,0,0,0.0,0.0,43
+Two year,0-12 months,DSL,Bank transfer,2,0,0,0.0,0.0,43
+Month-to-month,49+ months,No,Credit card,1,0,0,0.0,0.0,43
+Month-to-month,49+ months,No,Mailed check,1,1,0,0.0,100.0,43
+Two year,0-12 months,No,Electronic check,1,0,0,0.0,0.0,43
+Two year,13-24 months,DSL,Electronic check,1,0,0,0.0,0.0,43
+Two year,13-24 months,Fiber optic,Electronic check,1,0,0,0.0,0.0,43
