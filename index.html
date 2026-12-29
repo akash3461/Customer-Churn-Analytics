@@ -1,0 +1,2466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Signal | Telecom retention dashboard</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f6fa;
+        color: #14213d;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: auto;
+        padding: 0 24px 40px;
+      }
+      header {
+        background: linear-gradient(120deg, #0f1c3f, #1d3a6e);
+        color: #fff;
+        padding: 28px 0 76px;
+      }
+      header .wrap {
+        padding-bottom: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        margin: 4px 0;
+        font-size: clamp(26px, 4vw, 38px);
+        letter-spacing: -1px;
+      }
+      header small {
+        color: #b9c8ea;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e3e8f2;
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 4px 16px #14213d0d;
+        min-width: 0;
+      }
+      .filters {
+        margin-top: -48px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+        align-items: end;
+      }
+      label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #5a6785;
+      }
+      select,
+      button {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        padding: 9px;
+        border-radius: 8px;
+        border: 1px solid #ccd4e4;
+        background: #fff;
+        font: inherit;
+        color: #14213d;
+      }
+      button {
+        background: #14213d;
+        color: #fff;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .kpis {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+      .two {
+        grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+      }
+      .kpi span {
+        font-size: 12px;
+        color: #5a6785;
+        font-weight: 600;
+      }
+      .kpi b {
+        display: block;
+        font-size: 30px;
+      }
+      .kpi.hot {
+        border-top: 4px solid #c2410c;
+      }
+      .insight {
+        margin-top: 16px;
+        border-left: 5px solid #c2410c;
+        font-size: 17px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 4px;
+      }
+      .sub {
+        font-size: 12px;
+        color: #5a6785;
+        margin: 0 0 14px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 125px 1fr 52px;
+        gap: 10px;
+        align-items: center;
+        margin: 11px 0;
+        font-size: 13px;
+      }
+      .row b {
+        text-align: right;
+      }
+      .track {
+        position: relative;
+        height: 14px;
+        background: #eef1f7;
+        border-radius: 4px;
+      }
+      .fill {
+        height: 100%;
+        border-radius: 0 4px 4px 0;
+        background: #2a6fdb;
+      }
+      .fill.hi {
+        background: #c2410c;
+      }
+      .avg {
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        border-left: 2px dashed #14213d;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 9px;
+        text-align: left;
+        border-bottom: 1px solid #e8ecf4;
+      }
+      th {
+        color: #5a6785;
+      }
+      .heat td,
+      .heat th {
+        text-align: center;
+        border: 2px solid #fff;
+      }
+      .heat td b {
+        font-size: 17px;
+        display: block;
+      }
+      footer {
+        font-size: 12px;
+        color: #5a6785;
+        margin-top: 18px;
+      }
+
+      body {
+        background: #eff3f6;
+        color: #10243b;
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #081e32;
+        position: relative;
+        overflow: hidden;
+        padding: 0 0 85px;
+      }
+      header .wrap {
+        display: block;
+        position: relative;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 20px 0;
+        border-bottom: 1px solid #ffffff29;
+        font-size: 20px;
+        font-weight: 650;
+      }
+      nav i {
+        display: flex;
+        gap: 3px;
+        align-items: end;
+        height: 24px;
+      }
+      nav i b {
+        width: 5px;
+        background: #42e2bf;
+        border-radius: 4px;
+        height: 40%;
+      }
+      nav b:nth-child(2) {
+        height: 68%;
+      }
+      nav b:last-child {
+        height: 100%;
+      }
+      nav span {
+        margin-left: auto;
+        font-size: 13px;
+        color: #d6e6f1;
+        font-weight: 500;
+      }
+      #csv {
+        width: auto;
+        margin: 0 0 0 12px;
+        border: 1px solid #ffffff47;
+        background: #ffffff0a;
+        color: white;
+        font-size: 13px;
+        padding: 9px 15px;
+      }
+      #csv:hover {
+        background: #17605e;
+      }
+      .eyebrow {
+        letter-spacing: 2px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #63e5c7;
+        margin-top: 34px;
+      }
+      h1 {
+        font-size: clamp(32px, 4vw, 48px);
+        letter-spacing: -1.6px;
+        line-height: 1.2;
+        margin: 10px 0;
+      }
+      header p {
+        margin: 0;
+        color: #b9cedf;
+        font-size: 16px;
+      }
+      .wave {
+        position: absolute;
+        right: -4%;
+        bottom: 12px;
+        width: 51%;
+        pointer-events: none;
+      }
+      .filters {
+        position: relative;
+        margin-top: -49px;
+        grid-template-columns: repeat(4, 1fr) auto;
+        gap: 16px;
+      }
+      .card {
+        padding: 21px;
+        border-radius: 15px;
+        border-color: #dde5ec;
+        box-shadow: 0 4px 10px #192f4606;
+      }
+      label {
+        min-width: 0;
+      }
+      select {
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        padding: 10px;
+        border-color: #dae2e9;
+        background: #f8fafc;
+      }
+      button:hover,
+      select:hover {
+        border-color: #119884;
+      }
+      button {
+        font-size: 14px;
+        padding: 10px 18px;
+        background: #103347;
+      }
+      .kpis {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .kpi {
+        position: relative;
+      }
+      .kpi.hot {
+        background: #10364a;
+        color: white;
+        border: 0;
+      }
+      .hot span {
+        color: #9df3dc;
+      }
+      .kpi b {
+        margin-top: 5px;
+        letter-spacing: -1px;
+      }
+      .kpi svg {
+        width: 31px;
+        height: 31px;
+        padding: 6px;
+        border-radius: 9px;
+        background: #dcf7f2;
+        color: #007c71;
+        display: block;
+        margin-bottom: 13px;
+      }
+      .hot svg {
+        color: #65f5d3;
+        background: #ffffff18;
+      }
+      .insight {
+        font-size: 15px;
+        background: #fff6ef;
+        border: 1px solid #fedaca;
+        padding: 14px 20px;
+        color: #843d1b;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.4px;
+      }
+      .row {
+        cursor: pointer;
+        margin: 0;
+        padding: 11px 0;
+        transition: background 0.2s;
+      }
+      .row:hover {
+        background: #f0f6f8;
+      }
+      .track,
+      .fill {
+        height: 13px;
+        border-radius: 4px;
+      }
+      .fill {
+        background: #078982;
+        animation: grow 0.45s ease-out;
+        transform-origin: left;
+      }
+      .fill.hi {
+        background: #e76737;
+      }
+      @keyframes grow {
+        from {
+          transform: scaleX(0);
+        }
+      }
+      .sub {
+        font-size: 13px;
+        margin: 5px 0 13px;
+      }
+      .scroll table {
+        min-width: 650px;
+      }
+      .heat td {
+        border-radius: 9px;
+        padding: 14px;
+      }
+      td,
+      th {
+        padding: 13px;
+      }
+      tr:hover {
+        background: #f5fafb;
+      }
+      footer {
+        line-height: 1.7;
+      }
+      @media (max-width: 900px) {
+        .kpis {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .filters {
+          grid-template-columns: 1fr 1fr;
+        }
+        .wave {
+          opacity: 0.25;
+        }
+        .filters button {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 620px) {
+        .wrap {
+          padding-inline: 14px;
+        }
+        nav span {
+          font-size: 11px;
+        }
+        nav {
+          font-size: 17px;
+          gap: 6px;
+        }
+        #csv {
+          margin: 0;
+          padding: 7px;
+          font-size: 12px;
+        }
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+        .kpi:last-child {
+          grid-column: 1/-1;
+        }
+        .grid,
+        .filters {
+          gap: 10px;
+        }
+        .card {
+          padding: 14px;
+        }
+        .kpi b {
+          font-size: 27px;
+        }
+        .row {
+          grid-template-columns: 100px 1fr 44px;
+          font-size: 12px;
+          gap: 6px;
+        }
+        header p {
+          font-size: 14px;
+        }
+        .wave {
+          display: none;
+        }
+        .eyebrow {
+          margin-top: 24px;
+        }
+        select {
+          font-size: 13px;
+          padding: 8px 3px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fill {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg class="wave" viewBox="0 0 640 220" fill="none" aria-hidden="true">
+        <path
+          d="M0 180 C160 190 190 30 320 100 S475 -65 650 64"
+          stroke="#3be7c6"
+          opacity="0.8"
+        />
+        <path
+          d="M0 181 C160 184 190 38 320 103 S475 -57 650 68"
+          stroke="#3be7c6"
+          opacity="0.773"
+        />
+        <path
+          d="M0 182 C160 178 190 46 320 106 S475 -49 650 72"
+          stroke="#3be7c6"
+          opacity="0.746"
+        />
+        <path
+          d="M0 183 C160 172 190 54 320 109 S475 -41 650 76"
+          stroke="#3be7c6"
+          opacity="0.7190000000000001"
+        />
+        <path
+          d="M0 184 C160 166 190 62 320 112 S475 -33 650 80"
+          stroke="#3be7c6"
+          opacity="0.6920000000000001"
+        />
+        <path
+          d="M0 185 C160 160 190 70 320 115 S475 -25 650 84"
+          stroke="#3be7c6"
+          opacity="0.665"
+        />
+        <path
+          d="M0 186 C160 154 190 78 320 118 S475 -17 650 88"
+          stroke="#3be7c6"
+          opacity="0.638"
+        />
+        <path
+          d="M0 187 C160 148 190 86 320 121 S475 -9 650 92"
+          stroke="#3be7c6"
+          opacity="0.611"
+        />
+        <path
+          d="M0 188 C160 142 190 94 320 124 S475 -1 650 96"
+          stroke="#3be7c6"
+          opacity="0.5840000000000001"
+        />
+        <path
+          d="M0 189 C160 136 190 102 320 127 S475 7 650 100"
+          stroke="#3be7c6"
+          opacity="0.557"
+        />
+        <path
+          d="M0 190 C160 130 190 110 320 130 S475 15 650 104"
+          stroke="#3be7c6"
+          opacity="0.53"
+        />
+        <path
+          d="M0 191 C160 124 190 118 320 133 S475 23 650 108"
+          stroke="#3be7c6"
+          opacity="0.5030000000000001"
+        />
+        <path
+          d="M0 192 C160 118 190 126 320 136 S475 31 650 112"
+          stroke="#3be7c6"
+          opacity="0.47600000000000003"
+        />
+        <path
+          d="M0 193 C160 112 190 134 320 139 S475 39 650 116"
+          stroke="#3be7c6"
+          opacity="0.44900000000000007"
+        />
+        <path
+          d="M0 194 C160 106 190 142 320 142 S475 47 650 120"
+          stroke="#3be7c6"
+          opacity="0.42200000000000004"
+        />
+        <path
+          d="M0 195 C160 100 190 150 320 145 S475 55 650 124"
+          stroke="#3be7c6"
+          opacity="0.3950000000000001"
+        />
+        <path
+          d="M0 196 C160 94 190 158 320 148 S475 63 650 128"
+          stroke="#3be7c6"
+          opacity="0.36800000000000005"
+        />
+        <path
+          d="M0 197 C160 88 190 166 320 151 S475 71 650 132"
+          stroke="#3be7c6"
+          opacity="0.341"
+        />
+        <path
+          d="M0 198 C160 82 190 174 320 154 S475 79 650 136"
+          stroke="#3be7c6"
+          opacity="0.31400000000000006"
+        />
+        <path
+          d="M0 199 C160 76 190 182 320 157 S475 87 650 140"
+          stroke="#3be7c6"
+          opacity="0.28700000000000003"
+        />
+        <path
+          d="M0 200 C160 70 190 190 320 160 S475 95 650 144"
+          stroke="#3be7c6"
+          opacity="0.26"
+        />
+        <path
+          d="M0 201 C160 64 190 198 320 163 S475 103 650 148"
+          stroke="#3be7c6"
+          opacity="0.2330000000000001"
+        />
+        <path
+          d="M0 202 C160 58 190 206 320 166 S475 111 650 152"
+          stroke="#3be7c6"
+          opacity="0.20600000000000007"
+        />
+        <path
+          d="M0 203 C160 52 190 214 320 169 S475 119 650 156"
+          stroke="#3be7c6"
+          opacity="0.17900000000000005"
+        />
+        <path
+          d="M0 204 C160 46 190 222 320 172 S475 127 650 160"
+          stroke="#3be7c6"
+          opacity="0.15200000000000002"
+        />
+        <path
+          d="M0 205 C160 40 190 230 320 175 S475 135 650 164"
+          stroke="#3be7c6"
+          opacity="0.125"
+        />
+        <path
+          d="M0 206 C160 34 190 238 320 178 S475 143 650 168"
+          stroke="#3be7c6"
+          opacity="0.09800000000000009"
+        />
+      </svg>
+      <div class="wrap">
+        <nav>
+          <i><b></b><b></b><b></b></i>Signal<span>Akash</span
+          ><button id="csv">↓ Export CSV</button>
+        </nav>
+        <div class="eyebrow">TELECOM / CUSTOMER ANALYTICS</div>
+        <h1>Customer retention</h1>
+        <p>
+          Explore churn across 7,043 accounts and identify who to reach first.
+        </p>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="card filters" id="f"></div>
+      <main id="o" aria-live="polite"></main>
+      <footer>
+        Churn is the share of customers marked as having left in this snapshot.
+        High risk means an out-of-fold model score of at least 0.60. Charges are
+        monthly amounts for flagged active accounts, not predicted losses. Small
+        segments can have unstable rates.
+      </footer>
+    </div>
+    <script>
+      const data = [
+          [
+            "Month-to-month",
+            "0-12 months",
+            "Fiber optic",
+            "Electronic check",
+            631,
+            449,
+            173,
+            13975.2,
+            71.16,
+            1,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "Fiber optic",
+            "Electronic check",
+            286,
+            140,
+            107,
+            9916.95,
+            48.95,
+            2,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "Fiber optic",
+            "Electronic check",
+            255,
+            150,
+            92,
+            8084.5,
+            58.82,
+            3,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "DSL",
+            "Electronic check",
+            282,
+            142,
+            111,
+            5543.15,
+            50.35,
+            4,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "Fiber optic",
+            "Electronic check",
+            135,
+            50,
+            51,
+            5125.4,
+            37.04,
+            5,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "DSL",
+            "Mailed check",
+            255,
+            102,
+            85,
+            3863.85,
+            40.0,
+            6,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "Fiber optic",
+            "Mailed check",
+            123,
+            77,
+            41,
+            3241.3,
+            62.6,
+            7,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "Fiber optic",
+            "Bank transfer",
+            102,
+            42,
+            30,
+            2833.15,
+            41.18,
+            8,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "Fiber optic",
+            "Credit card",
+            102,
+            33,
+            29,
+            2612.35,
+            32.35,
+            9,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "Fiber optic",
+            "Bank transfer",
+            71,
+            23,
+            30,
+            2570.0,
+            32.39,
+            10,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "Fiber optic",
+            "Credit card",
+            62,
+            28,
+            26,
+            2263.85,
+            45.16,
+            11,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "Fiber optic",
+            "Credit card",
+            75,
+            46,
+            23,
+            1872.6,
+            61.33,
+            12,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "DSL",
+            "Bank transfer",
+            79,
+            21,
+            34,
+            1739.05,
+            26.58,
+            13,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "DSL",
+            "Credit card",
+            74,
+            28,
+            29,
+            1424.9,
+            37.84,
+            14,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "Fiber optic",
+            "Mailed check",
+            37,
+            14,
+            16,
+            1356.65,
+            37.84,
+            15,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "Fiber optic",
+            "Bank transfer",
+            87,
+            71,
+            15,
+            1177.85,
+            81.61,
+            16,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "DSL",
+            "Electronic check",
+            85,
+            30,
+            22,
+            1169.95,
+            35.29,
+            17,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "Fiber optic",
+            "Credit card",
+            54,
+            15,
+            12,
+            1169.65,
+            27.78,
+            18,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "Fiber optic",
+            "Electronic check",
+            59,
+            17,
+            10,
+            1007.1,
+            28.81,
+            19,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "Fiber optic",
+            "Bank transfer",
+            67,
+            13,
+            10,
+            994.15,
+            19.4,
+            20,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "Fiber optic",
+            "Electronic check",
+            129,
+            32,
+            7,
+            706.4,
+            24.81,
+            21,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "DSL",
+            "Electronic check",
+            77,
+            14,
+            13,
+            671.1,
+            18.18,
+            22,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "Fiber optic",
+            "Mailed check",
+            31,
+            11,
+            6,
+            523.7,
+            35.48,
+            23,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "DSL",
+            "Electronic check",
+            11,
+            3,
+            4,
+            289.25,
+            27.27,
+            24,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "DSL",
+            "Bank transfer",
+            39,
+            7,
+            5,
+            267.7,
+            17.95,
+            25,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "DSL",
+            "Credit card",
+            44,
+            9,
+            4,
+            210.2,
+            20.45,
+            26,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "Fiber optic",
+            "Electronic check",
+            4,
+            1,
+            2,
+            194.6,
+            25.0,
+            27,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "Fiber optic",
+            "Bank transfer",
+            6,
+            2,
+            2,
+            187.65,
+            33.33,
+            28,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "DSL",
+            "Mailed check",
+            64,
+            9,
+            2,
+            109.6,
+            14.06,
+            29,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "No",
+            "Mailed check",
+            263,
+            63,
+            5,
+            109.5,
+            23.95,
+            30,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "DSL",
+            "Credit card",
+            50,
+            11,
+            2,
+            109.4,
+            22.0,
+            31,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "No",
+            "Electronic check",
+            41,
+            11,
+            5,
+            109.35,
+            26.83,
+            32,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "Fiber optic",
+            "Mailed check",
+            10,
+            0,
+            1,
+            100.85,
+            0.0,
+            33,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "Fiber optic",
+            "Bank transfer",
+            50,
+            4,
+            1,
+            100.5,
+            8.0,
+            34,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "Fiber optic",
+            "Credit card",
+            35,
+            6,
+            1,
+            95.2,
+            17.14,
+            35,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "Fiber optic",
+            "Mailed check",
+            2,
+            1,
+            1,
+            94.05,
+            50.0,
+            36,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "Fiber optic",
+            "Credit card",
+            8,
+            0,
+            1,
+            89.6,
+            0.0,
+            37,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "Fiber optic",
+            "Credit card",
+            1,
+            0,
+            1,
+            85.15,
+            0.0,
+            38,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "DSL",
+            "Electronic check",
+            30,
+            6,
+            1,
+            49.65,
+            20.0,
+            39,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "DSL",
+            "Mailed check",
+            18,
+            2,
+            1,
+            49.25,
+            11.11,
+            40,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "DSL",
+            "Credit card",
+            9,
+            1,
+            1,
+            24.35,
+            11.11,
+            41,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "No",
+            "Bank transfer",
+            42,
+            9,
+            1,
+            20.3,
+            21.43,
+            42,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "DSL",
+            "Bank transfer",
+            199,
+            3,
+            0,
+            0.0,
+            1.51,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "DSL",
+            "Credit card",
+            197,
+            4,
+            0,
+            0.0,
+            2.03,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "Fiber optic",
+            "Bank transfer",
+            151,
+            15,
+            0,
+            0.0,
+            9.93,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "Fiber optic",
+            "Credit card",
+            145,
+            6,
+            0,
+            0.0,
+            4.14,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "No",
+            "Bank transfer",
+            129,
+            1,
+            0,
+            0.0,
+            0.78,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "No",
+            "Credit card",
+            127,
+            1,
+            0,
+            0.0,
+            0.79,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "Fiber optic",
+            "Credit card",
+            106,
+            17,
+            0,
+            0.0,
+            16.04,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "Fiber optic",
+            "Bank transfer",
+            101,
+            17,
+            0,
+            0.0,
+            16.83,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "No",
+            "Mailed check",
+            100,
+            1,
+            0,
+            0.0,
+            1.0,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "Fiber optic",
+            "Electronic check",
+            81,
+            7,
+            0,
+            0.0,
+            8.64,
+            43,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "DSL",
+            "Credit card",
+            77,
+            8,
+            0,
+            0.0,
+            10.39,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "No",
+            "Mailed check",
+            76,
+            1,
+            0,
+            0.0,
+            1.32,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "DSL",
+            "Bank transfer",
+            69,
+            4,
+            0,
+            0.0,
+            5.8,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "DSL",
+            "Credit card",
+            69,
+            4,
+            0,
+            0.0,
+            5.8,
+            43,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "DSL",
+            "Mailed check",
+            65,
+            9,
+            0,
+            0.0,
+            13.85,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "DSL",
+            "Mailed check",
+            61,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "DSL",
+            "Bank transfer",
+            57,
+            9,
+            0,
+            0.0,
+            15.79,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "No",
+            "Mailed check",
+            54,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "DSL",
+            "Bank transfer",
+            53,
+            3,
+            0,
+            0.0,
+            5.66,
+            43,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "No",
+            "Mailed check",
+            49,
+            2,
+            0,
+            0.0,
+            4.08,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "DSL",
+            "Electronic check",
+            49,
+            4,
+            0,
+            0.0,
+            8.16,
+            43,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "DSL",
+            "Electronic check",
+            46,
+            2,
+            0,
+            0.0,
+            4.35,
+            43,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "No",
+            "Mailed check",
+            46,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "DSL",
+            "Electronic check",
+            44,
+            5,
+            0,
+            0.0,
+            11.36,
+            43,
+          ],
+          [
+            "Two year",
+            "13-24 months",
+            "No",
+            "Mailed check",
+            44,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "DSL",
+            "Mailed check",
+            43,
+            2,
+            0,
+            0.0,
+            4.65,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "0-12 months",
+            "No",
+            "Credit card",
+            42,
+            5,
+            0,
+            0.0,
+            11.9,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "No",
+            "Mailed check",
+            40,
+            2,
+            0,
+            0.0,
+            5.0,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "No",
+            "Credit card",
+            40,
+            1,
+            0,
+            0.0,
+            2.5,
+            43,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "No",
+            "Bank transfer",
+            37,
+            1,
+            0,
+            0.0,
+            2.7,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "No",
+            "Bank transfer",
+            35,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "0-12 months",
+            "No",
+            "Mailed check",
+            32,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "DSL",
+            "Credit card",
+            31,
+            1,
+            0,
+            0.0,
+            3.23,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "DSL",
+            "Mailed check",
+            28,
+            3,
+            0,
+            0.0,
+            10.71,
+            43,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "No",
+            "Credit card",
+            28,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "DSL",
+            "Mailed check",
+            26,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "No",
+            "Bank transfer",
+            24,
+            1,
+            0,
+            0.0,
+            4.17,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "DSL",
+            "Bank transfer",
+            22,
+            2,
+            0,
+            0.0,
+            9.09,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "DSL",
+            "Mailed check",
+            22,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "No",
+            "Mailed check",
+            21,
+            1,
+            0,
+            0.0,
+            4.76,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "No",
+            "Credit card",
+            21,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "No",
+            "Bank transfer",
+            20,
+            1,
+            0,
+            0.0,
+            5.0,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "DSL",
+            "Bank transfer",
+            19,
+            3,
+            0,
+            0.0,
+            15.79,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "Fiber optic",
+            "Mailed check",
+            19,
+            1,
+            0,
+            0.0,
+            5.26,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "DSL",
+            "Bank transfer",
+            18,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "DSL",
+            "Credit card",
+            17,
+            2,
+            0,
+            0.0,
+            11.76,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "DSL",
+            "Credit card",
+            17,
+            4,
+            0,
+            0.0,
+            23.53,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "No",
+            "Credit card",
+            17,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "Fiber optic",
+            "Mailed check",
+            16,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "No",
+            "Credit card",
+            15,
+            1,
+            0,
+            0.0,
+            6.67,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "No",
+            "Electronic check",
+            15,
+            2,
+            0,
+            0.0,
+            13.33,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "DSL",
+            "Electronic check",
+            15,
+            1,
+            0,
+            0.0,
+            6.67,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "No",
+            "Mailed check",
+            15,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "13-24 months",
+            "DSL",
+            "Mailed check",
+            14,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "No",
+            "Bank transfer",
+            13,
+            1,
+            0,
+            0.0,
+            7.69,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "No",
+            "Electronic check",
+            13,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "13-24 months",
+            "No",
+            "Credit card",
+            13,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "No",
+            "Electronic check",
+            12,
+            1,
+            0,
+            0.0,
+            8.33,
+            43,
+          ],
+          [
+            "Two year",
+            "0-12 months",
+            "DSL",
+            "Mailed check",
+            12,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "One year",
+            "49+ months",
+            "No",
+            "Electronic check",
+            11,
+            1,
+            0,
+            0.0,
+            9.09,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "Fiber optic",
+            "Bank transfer",
+            11,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "13-24 months",
+            "No",
+            "Bank transfer",
+            10,
+            3,
+            0,
+            0.0,
+            30.0,
+            43,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "No",
+            "Credit card",
+            10,
+            1,
+            0,
+            0.0,
+            10.0,
+            43,
+          ],
+          [
+            "One year",
+            "25-48 months",
+            "Fiber optic",
+            "Mailed check",
+            10,
+            4,
+            0,
+            0.0,
+            40.0,
+            43,
+          ],
+          [
+            "Two year",
+            "0-12 months",
+            "No",
+            "Credit card",
+            10,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "Fiber optic",
+            "Electronic check",
+            10,
+            2,
+            0,
+            0.0,
+            20.0,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "Fiber optic",
+            "Credit card",
+            9,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "No",
+            "Electronic check",
+            9,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "No",
+            "Bank transfer",
+            8,
+            1,
+            0,
+            0.0,
+            12.5,
+            43,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "No",
+            "Electronic check",
+            8,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "DSL",
+            "Electronic check",
+            8,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "49+ months",
+            "No",
+            "Electronic check",
+            8,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "25-48 months",
+            "No",
+            "Credit card",
+            7,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "0-12 months",
+            "No",
+            "Bank transfer",
+            7,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "13-24 months",
+            "No",
+            "Bank transfer",
+            7,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "DSL",
+            "Mailed check",
+            5,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "Fiber optic",
+            "Mailed check",
+            5,
+            1,
+            0,
+            0.0,
+            20.0,
+            43,
+          ],
+          [
+            "Two year",
+            "13-24 months",
+            "DSL",
+            "Bank transfer",
+            5,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "13-24 months",
+            "DSL",
+            "Credit card",
+            5,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "25-48 months",
+            "Fiber optic",
+            "Mailed check",
+            5,
+            1,
+            0,
+            0.0,
+            20.0,
+            43,
+          ],
+          [
+            "One year",
+            "0-12 months",
+            "DSL",
+            "Bank transfer",
+            4,
+            1,
+            0,
+            0.0,
+            25.0,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "Fiber optic",
+            "Electronic check",
+            4,
+            1,
+            0,
+            0.0,
+            25.0,
+            43,
+          ],
+          [
+            "One year",
+            "13-24 months",
+            "No",
+            "Electronic check",
+            4,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "0-12 months",
+            "DSL",
+            "Credit card",
+            4,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "0-12 months",
+            "DSL",
+            "Bank transfer",
+            2,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "No",
+            "Credit card",
+            1,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Month-to-month",
+            "49+ months",
+            "No",
+            "Mailed check",
+            1,
+            1,
+            0,
+            0.0,
+            100.0,
+            43,
+          ],
+          [
+            "Two year",
+            "0-12 months",
+            "No",
+            "Electronic check",
+            1,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "13-24 months",
+            "DSL",
+            "Electronic check",
+            1,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+          [
+            "Two year",
+            "13-24 months",
+            "Fiber optic",
+            "Electronic check",
+            1,
+            0,
+            0,
+            0.0,
+            0.0,
+            43,
+          ],
+        ],
+        names = ["Contract", "Tenure", "Internet", "Payment"],
+        f = document.getElementById("f"),
+        o = document.getElementById("o");
+      const options = names.map((n, i) =>
+        [...new Set(data.map((r) => r[i]))].sort(),
+      );
+      f.innerHTML =
+        names
+          .map(
+            (n, i) =>
+              "<label>" +
+              n +
+              '<select><option value="">All</option>' +
+              options[i].map((v) => "<option>" + v + "</option>").join("") +
+              "</select></label>",
+          )
+          .join("") + "<button>Reset filters</button>";
+      const sels = [...f.querySelectorAll("select")],
+        sum = (a, i) => a.reduce((s, r) => s + r[i], 0),
+        num = (x) => x.toLocaleString("en-US"),
+        rate = (a) => (100 * sum(a, 5)) / sum(a, 4),
+        money = (x) => "$" + num(Math.round(x));
+      const base = rate(data);
+      const icons = [
+        "M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M9 3a4 4 0 1 0 .01 0 M17 4q6 3 0 7 M18 14q4 1 4 7",
+        "M10 3H3v18h7 M8 12h13m-5-5 5 5-5 5",
+        "M3 5l7 7 4-4 7 10m-7 0h7v-7",
+        "M12 3L2 21h20z M12 9v5m0 3v1",
+        "M12 2v20m6-16H9a4 3 0 0 0 0 6h6a4 3 0 0 1 0 6H6",
+      ];
+      const exp = document.getElementById("csv");
+      function show() {
+        const a = data.filter((r) =>
+          sels.every((s, i) => !s.value || r[i] === s.value),
+        );
+        exp.disabled = !a.length;
+        exp.onclick = () => {
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(
+            new Blob(
+              [
+                [
+                  names.concat([
+                    "Customers",
+                    "Churned",
+                    "High risk active",
+                    "Monthly charges USD",
+                  ]),
+                  ...a.map((r) => r.slice(0, 8)),
+                ]
+                  .map((r) => r.join(","))
+                  .join("\r\n"),
+              ],
+              { type: "text/csv" },
+            ),
+          );
+          link.download = "retention-segments.csv";
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+        };
+        if (!a.length) {
+          o.innerHTML =
+            '<div class="card insight">No customers match these filters. Try another combination.</div>';
+          return;
+        }
+        const n = sum(a, 4),
+          c = sum(a, 5),
+          h = sum(a, 6),
+          v = sum(a, 7),
+          p = rate(a);
+        const groups = (i) =>
+          options[i]
+            .map((k) => [k, a.filter((r) => r[i] === k)])
+            .filter((x) => x[1].length);
+        // biggest single driver among groups with at least 100 customers
+        let top = null;
+        names.forEach((nm, i) => {
+          const g = groups(i);
+          if (g.length > 1)
+            g.forEach(([k, x]) => {
+              if (sum(x, 4) >= 100 && (!top || rate(x) > top.p))
+                top = { nm, k, p: rate(x), n: sum(x, 4) };
+            });
+        });
+        const bars = (i) =>
+          '<section class="card"><h2>Churn by ' +
+          names[i].toLowerCase() +
+          '</h2><p class="sub">Select a bar to filter. Orange exceeds ' +
+          base.toFixed(1) +
+          "% (dashed line)</p>" +
+          groups(i)
+            .map(([k, g]) => {
+              const r = rate(g);
+              return (
+                '<div class="row" tabindex="0" role="button" data-i="' +
+                i +
+                '" data-k="' +
+                k +
+                '" title="' +
+                num(sum(g, 5)) +
+                " of " +
+                num(sum(g, 4)) +
+                ' customers left"><span>' +
+                k +
+                '</span><div class="track"><div class="fill' +
+                (r > base ? " hi" : "") +
+                '" style="width:' +
+                r +
+                '%"></div><div class="avg" style="left:' +
+                base +
+                '%"></div></div><b>' +
+                r.toFixed(1) +
+                "%</b></div>"
+              );
+            })
+            .join("") +
+          "</section>";
+        const heat =
+          '<section class="card scroll" style="margin-top:16px"><h2>Contract × tenure: where risk concentrates</h2><p class="sub">Darker means higher churn. Each cell shows churn rate and customer count.</p><table class="heat"><tr><th>Contract</th>' +
+          options[1].map((t) => "<th>" + t + "</th>").join("") +
+          "</tr>" +
+          groups(0)
+            .map(
+              ([k, g]) =>
+                "<tr><th>" +
+                k +
+                "</th>" +
+                options[1]
+                  .map((t) => {
+                    const x = g.filter((r) => r[1] === t);
+                    if (!x.length) return "<td>–</td>";
+                    const r = rate(x),
+                      al = Math.min(r / 60, 1);
+                    return (
+                      '<td style="background:rgba(11,79,94,' +
+                      al.toFixed(2) +
+                      ");color:" +
+                      (al > 0.57 ? "#fff" : "#14213d") +
+                      '"><b>' +
+                      r.toFixed(1) +
+                      "%</b>" +
+                      num(sum(x, 4)) +
+                      "</td>"
+                    );
+                  })
+                  .join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</table></section>";
+        const pri = a
+          .filter((r) => r[6])
+          .sort((x, y) => y[7] - x[7])
+          .slice(0, 5);
+        const table =
+          '<section class="card scroll" style="margin-top:16px"><h2>Retention priorities</h2><p class="sub">' +
+          (pri.length
+            ? "Top " +
+              pri.length +
+              " segments hold " +
+              num(sum(pri, 6)) +
+              " of " +
+              num(h) +
+              " high-risk accounts and " +
+              money(sum(pri, 7)) +
+              " of " +
+              money(v) +
+              " flagged monthly charges."
+            : "No high-risk active accounts in this selection.") +
+          "</p>" +
+          (pri.length
+            ? "<table><tr>" +
+              [...names, "Churn rate", "High-risk active", "Monthly charges"]
+                .map((k) => "<th>" + k + "</th>")
+                .join("") +
+              "</tr>" +
+              pri
+                .map(
+                  (r) =>
+                    "<tr>" +
+                    [
+                      ...r.slice(0, 4),
+                      ((100 * r[5]) / r[4]).toFixed(1) + "%",
+                      num(r[6]),
+                      money(r[7]),
+                    ]
+                      .map((x) => "<td>" + x + "</td>")
+                      .join("") +
+                    "</tr>",
+                )
+                .join("") +
+              "</table>"
+            : "") +
+          "</section>";
+        o.innerHTML =
+          '<div class="grid kpis">' +
+          [
+            ["Customers", num(n)],
+            ["Churned", num(c)],
+            ["Churn rate", p.toFixed(1) + "%", 1],
+            ["High-risk active", num(h)],
+            ["Monthly charges flagged", money(v)],
+          ]
+            .map(
+              ([k, x, hot], i) =>
+                '<div class="card kpi' +
+                (hot ? " hot" : "") +
+                '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="' +
+                icons[i] +
+                '"/></svg><span>' +
+                k +
+                "</span><b>" +
+                x +
+                "</b></div>",
+            )
+            .join("") +
+          "</div>" +
+          (top
+            ? '<div class="card insight"><strong>Highest churn among groups of 100+:</strong> ' +
+              top.nm +
+              " · " +
+              top.k +
+              ", at " +
+              top.p.toFixed(1) +
+              "% churn (" +
+              num(top.n) +
+              " customers).</div>"
+            : "") +
+          '<div class="grid two">' +
+          [0, 1, 2, 3].map(bars).join("") +
+          "</div>" +
+          heat +
+          table;
+      }
+      o.onclick = (e) => {
+        const x = e.target.closest(".row");
+        if (x) {
+          const sel = sels[x.dataset.i];
+          sel.value = sel.value === x.dataset.k ? "" : x.dataset.k;
+          show();
+        }
+      };
+      o.onkeydown = (e) => {
+        if (e.target.matches(".row") && ["Enter", " "].includes(e.key)) {
+          e.preventDefault();
+          e.target.click();
+        }
+      };
+      f.onchange = show;
+      f.querySelector("button").onclick = () => {
+        sels.forEach((s) => (s.value = ""));
+        show();
+      };
+      show();
+    </script>
+  </body>
+</html>
