@@ -1,0 +1,20 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Telecom | Customer retention</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f6;color:#153249;font:16px/1.45 system-ui;margin:4% auto;padding:0 4%;max-width:1320px}header,.filters,.grid{display:flex;flex-wrap:wrap;gap:16px;align-items:center}header{justify-content:space-between}h1{margin:0;font-size:clamp(28px,4vw,44px);letter-spacing:-1.5px}small,label{color:#406171;font-weight:600}button,select{background:white;color:#153249;border:1px solid #c5d6db;padding:9px;border-radius:6px;font:inherit;display:block}button{background:#153249;color:white;cursor:pointer}.filters{margin:24px 0;align-items:end}.grid{align-items:stretch;margin:16px 0}article{flex:1 1 190px;background:white;border-radius:12px;padding:20px}b{display:block;font-size:30px;color:#007568}section{flex:1 1 420px;background:white;padding:22px;border-radius:12px}h2{font-size:19px;margin:0 0 16px}.bar{height:9px;background:#e5eeee;border-radius:6px;margin:6px 0 15px}.bar div{background:#078476;height:100%;border-radius:6px}strong{float:right}aside{background:#153249;color:white;padding:18px;border-radius:10px}p{color:#486174;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;border-bottom:1px solid #dce7ed;padding:9px}th{color:#486174}
+</style><header><div><small>TELECOM &nbsp; / &nbsp; RETENTION ANALYSIS</small><h1>Where are customers leaving?</h1></div><small>Akash Malhari Chavan</small></header>
+<div class=filters id=f></div><main id=o aria-live=polite></main>
+<p>Churn is the share of customers marked as having left in this snapshot. High risk means an out-of-fold model score of at least 0.60. Charges are monthly amounts for flagged active accounts, not predicted losses. Small segments can have unstable rates.</p>
+<script>
+const data=DATAHERE, names=['Contract','Tenure','Internet','Payment'],f=document.getElementById('f'),o=document.getElementById('o');
+const options=names.map((n,i)=>[...new Set(data.map(r=>r[i]))].sort())
+f.innerHTML=names.map((n,i)=>'<label>'+n+'<select><option value="">All</option>'+options[i].map(v=>'<option>'+v+'</option>').join('')+'</select></label>').join('')+'<button>Reset filters</button>'
+const sels=[...document.querySelectorAll('select')],sum=(a,i)=>a.reduce((s,r)=>s+r[i],0),num=x=>x.toLocaleString('en-US'),pct=(x,y)=>(100*x/y).toFixed(1)+'%',money=x=>'$'+num(Math.round(x))
+function show(){
+let a=data.filter(r=>sels.every((s,i)=>!s.value||r[i]==s.value))
+if(!a.length){o.innerHTML='<aside>No customers match these filters. Try another combination.</aside>';return}
+let n=sum(a,4),c=sum(a,5),h=sum(a,6),v=sum(a,7)
+o.innerHTML='<div class=grid>'+[['Customers',num(n)],['Churned',num(c)],['Churn rate',pct(c,n)],['High-risk active',num(h)],['Monthly charges flagged',money(v)]].map(([k,x])=>'<article><small>'+k+'</small><b>'+x+'</b></article>').join('')+'</div><aside>'+num(c)+' of '+num(n)+' customers left. Among '+num(n-c)+' active accounts, '+num(h)+' scored at least 0.60.</aside>'+
+[0,2].map(j=>'<div class=grid>'+[j,j+1].map(i=>'<section><h2>Churn by '+names[i].toLowerCase()+'</h2>'+options[i].map(k=>[k,a.filter(r=>r[i]==k)]).filter(([k,g])=>g.length).map(([k,g])=>{let t=sum(g,4),z=sum(g,5),p=pct(z,t);return '<strong>'+p+'</strong>'+k+' <small>('+num(z)+' / '+num(t)+')</small><div class=bar><div style="width:'+p+'"></div></div>'}).join('')+'</section>').join('')+'</div>').join('')+
+'<section style="overflow:auto"><h2>Retention priorities by monthly charges</h2><table><tr>'+[...names,'Flagged','Charges'].map(k=>'<th>'+k+'</th>').join('')+'</tr>'+a.filter(r=>r[6]).slice(0,5).map(r=>'<tr>'+[...r.slice(0,4),r[6],money(r[7])].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></section>'}
+f.onchange=show;f.querySelector('button').onclick=()=>{sels.forEach(s=>s.value='');show()};show()
+</script></html>

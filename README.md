@@ -1,92 +1,29 @@
-# Customer-Churn-Analytics
+# Telecom customer churn and retention
+**Akash Malhari Chavan** | Power BI, DAX, Power Query, Python, pandas, SQLite, scikit-learn
 
-Customer churn analysis using SQL, Python, Power BI, and Machine Learning.
+**[Open the Power BI report](powerbi/Customer-Churn.pbix)** in Power BI Desktop. See the [Power BI guide](powerbi/README.md) and [16 DAX measures](powerbi/Churn-Measures.dax).
 
-A telecom provider loses 26.5% of its customers, which is about $139K of monthly revenue. This project explains who leaves and why, then scores every customer by churn risk so retention efforts can be targeted.
+Open **Dashboard.html** in a browser. It works offline and contains grouped data only. Filter by contract, tenure, internet service and payment method. The bottom table ranks the five largest active high-risk segments by combined monthly charges. Full rankings are in reports/segments.csv.
 
-## Highlights
+## Decision
+Start with a small onboarding and billing support pilot for month-to-month fiber customers paying by electronic check in their first 12 months. Of 631 such customers, 449 churned (71.2%), compared with 1,869 of 7,043 overall (26.5%). Of the 182 still active in that segment, 173 scored at least 0.60 and accounted for $13,975.20 in monthly charges.
 
-- Month-to-month contracts produce **89% of churners** (42.7% churn vs 2.8% on two-year contracts)
-- **47% of customers churn in their first year**; the rate drops below 10% after four years
-- Fiber optic + month-to-month + electronic check customers churn at over 70% in the first year
-- Logistic regression model: **ROC-AUC 0.85**, catches **91% of churners** at the chosen threshold
-- 1,013 active customers are high risk, representing **$76K monthly revenue**
+Before outreach, rescore current accounts using only information available at contact time. Randomly assign eligible accounts to outreach or usual service. Compare 90-day churn and retained margin after contact and offer costs. This snapshot cannot establish causes, future savings or a time-based churn forecast.
 
-![Model evaluation](images/12_model_evaluation.png)
+## How to reproduce
+Use Python 3.11 and run these commands from the extracted folder.
 
-## Project structure
+    python -m pip install -r requirements.txt
+    python verify.py
 
-```
-Customer-Churn-Analytics/
-|-- Data/
-|   |-- Raw/                  original Telco_customer_churn.xlsx
-|   `-- Processed/            cleaned data, model features, customer risk scores
-|-- notebooks/
-|   |-- 01_Data_Understanding.ipynb
-|   |-- 02_Data_Cleaning.ipynb
-|   |-- 03_EDA.ipynb
-|   |-- 04_Feature_Engineering.ipynb
-|   |-- 05_Model_Building.ipynb
-|   |-- 06_Risk_Scoring_and_Insights.ipynb
-|   `-- 07_SQL_Analysis.ipynb
-|-- sql/                      table creation, cleaning, churn analysis, business KPIs
-|-- models/                   saved model, metrics, feature importance
-|-- powerbi/                  DAX measures, theme and dashboard build guide
-|-- reports/                  full written report
-|-- images/                   charts used in the notebooks and report
-|-- requirement.txt
-`-- LICENSE
-```
+The second command needs only pandas and openpyxl plus standard Python libraries. It checks the original workbook against the scored CSV, validates saved metrics and executes sql/05_segments.sql in SQLite before rebuilding the rankings and dashboard. For full retraining, launch Jupyter and run notebooks 01 through 07 in order from the notebooks directory. Notebook 05 creates the model for 06. Notebook 07 runs SQL scripts 01 through 04. Run verify.py again after scoring. Checks target the supplied snapshot and may flag changes after retraining.
 
-## How to run
+## Evaluation
+Notebook 05 selected logistic regression. At the 0.33 screening threshold on 1,409 held-out records, it flagged 342 of 374 churners and 405 non-churners. Recall was 91.4%, precision 45.8%, and reported ROC-AUC 0.851. A broad screen may suit low-cost outreach. At 0.50, recall was 80.2% and precision 51.4%.
 
-```bash
-pip install -r requirement.txt
-jupyter notebook
-```
+Notebook 06 separately generated five-fold out-of-fold scores across all records. The dashboard uses the higher 0.60 cutoff for prioritization. Across all segments 1,013 active accounts met it, totaling $76,138.95 in monthly charges. Scores are rankings, not calibrated forecasts. Validate on later cohorts before deployment.
 
-Run the notebooks in order (01 to 07). Each one reads the output of the previous step from `Data/Processed/`.
-
-To score customers with the saved model:
-
-```python
-import joblib, pandas as pd
-
-saved = joblib.load("models/churn_model.joblib")
-features = pd.read_csv("Data/Processed/churn_features.csv")
-proba = saved["pipeline"].predict_proba(features[saved["features"]])[:, 1]
-flagged = proba >= saved["threshold"]
-```
-
-## Approach
-
-1. **Understanding and cleaning:** fixed the `Total Charges` type issue (11 blanks for brand-new customers), removed constant columns and checked for duplicates.
-2. **EDA:** churn by contract, tenure, internet service, payment method, add-ons and demographics, with chi-square and Mann-Whitney tests.
-3. **Feature engineering:** add-on counts, first-year flag, autopay flag, average monthly spend and a high-risk interaction flag. `Churn Score`, `Churn Reason` and `CLTV` are kept out of the model to avoid leakage.
-4. **Modelling:** logistic regression, random forest, gradient boosting and histogram gradient boosting compared by cross-validation. The tuned logistic regression was chosen for its near-identical accuracy and easy interpretation. The decision threshold (0.33) favours recall.
-5. **Scoring:** cross-validated probabilities for all customers, grouped into Low / Medium / High risk (actual churn 4.9% / 25.0% / 57.6%).
-6. **SQL:** churn and revenue queries in `sql/`, run and checked against the pandas results in notebook 07.
-7. **Power BI:** data, measures and a page-by-page build guide in `powerbi/`.
-
-## Results
-
-| Metric (test set) | Value |
-|---|---|
-| ROC-AUC | 0.851 |
-| PR-AUC | 0.641 |
-| Recall | 91.4% |
-| Precision | 45.8% |
-
-See [reports/Churn_Analysis_Report.md](reports/Churn_Analysis_Report.md) for the findings, recommendations and limitations.
-
-## Tools
-
-Python (pandas, NumPy, scikit-learn, matplotlib, seaborn, SciPy), SQL (SQLite syntax), Power BI, Jupyter.
-
-## Dataset
-
-Telco customer churn dataset (7,043 customers, 33 columns).
-
-## License
-
-MIT, see [LICENSE](LICENSE).
+## Files
+- reports/Churn_Analysis_Report.md and images/ contain the original analysis. Interpret revenue figures as monthly charges associated with accounts, not realized losses.
+- powerbi/ contains the native report with embedded data. The separate import.pq is an optional CSV loader. Rebuilding the HTML dashboard does not update the PBIX.
+- Data/Raw contains the supplied Telco workbook. Confirm dataset redistribution rights before making the repository public.
